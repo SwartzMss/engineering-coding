@@ -1,6 +1,6 @@
 # Engineering Coding
 
-面向 AI 编码 Agent 的工程开发 Skill。第一阶段聚焦 C/C++ 代码编写，重点是先理解现有工程，再按项目、平台和模块约束完成最小必要修改，并进行可验证的自检。
+面向 AI 编码 Agent 的工程开发 Skill。第一阶段聚焦 C/C++ 代码编写，重点是先理解现有工程，再按项目、语言、平台和模块约束完成最小必要修改，并进行可验证的自检。
 
 ## 设计目标
 
@@ -18,7 +18,7 @@
 1. 用户希望完成的编码任务。
 2. 可访问的代码工作区。
 
-目标模块、语言版本、平台、编码规范、工具配置、构建和测试方式优先从仓库中自动识别。用户可以补充目标路径、兼容性要求、修改范围、禁止事项和验收标准。只有关键信息无法从工程中确认且会影响实现正确性时，才向用户追问。
+目标文件、语言版本、目标平台、模块职责、编码规范、工具配置、构建和测试方式优先从仓库中自动识别。用户可以补充兼容性要求、修改范围、禁止事项和验收标准。只有关键信息无法从工程中确认且会影响实现正确性时，才向用户追问。
 
 ## 仓库结构
 
@@ -44,9 +44,15 @@ engineering-coding/
 
 项目无需为了使用 Skill 而强制增加配置。Skill 会优先读取已有工程说明和工具配置。
 
-需要显式声明项目、平台或模块差异时，可在项目根目录增加可选的 `.coding/profile.yaml`，并在 `.coding/standards/`、`.coding/modules/` 中维护项目自己的规则。模板见 [templates/coding-profile.yaml](templates/coding-profile.yaml)。
+需要显式管理差异时，可在项目根目录增加可选的 `.coding/profile.yaml`：
 
-仓库同时提供可选的 **Leapmotor 嵌入式软件部 C/C++ 规范预设**，覆盖命名、排版、注释、头文件、函数、宏、变量、表达式和现代 C++ 约束。只有项目 `AGENTS.md` 引用该规范、Profile 显式启用，或用户明确要求时才应用；不会强制套用到所有外部仓库。详见 [embedded-software-dept-c-cpp-guidelines.md](references/embedded-software-dept-c-cpp-guidelines.md)。
+- 项目通用规则放在 `.coding/standards/`。
+- 平台专项规则放在 `.coding/platforms/`，通过 `platform_rules` 同时按目标平台和文件路径匹配。
+- 模块专项规则放在 `.coding/modules/`，通过 `module_rules` 按文件路径匹配。
+
+**模块名称和类型完全由项目自己定义。** Skill 不内置 IPC、Driver、Middleware 等模块清单，也不要求项目填写统一模块列表。没有模块规则时仍可分析代码职责，但不会虚构模块规范。详见 [项目扩展说明](references/project-extension.md) 和 [Profile 模板](templates/coding-profile.yaml)。
+
+仓库同时提供可选的 **Leapmotor 嵌入式软件部 C/C++ 规范预设**。只有项目 `AGENTS.md` 引用该规范、Profile 显式启用，或用户明确要求时才应用；不会强制套用到所有外部仓库。详见 [规范正文](references/embedded-software-dept-c-cpp-guidelines.md)。
 
 ## 当前范围
 
