@@ -28,13 +28,15 @@ description: "Use when implementing, modifying, fixing, or refactoring code in a
    - 按需读取 references/project-discovery.md。
    - 优先检查 AGENTS.md、项目说明、构建配置、编译参数、工具配置和相邻源码。
    - 如果存在 .coding/profile.yaml，按 references/project-extension.md 加载项目和模块扩展规则。
+   - 检查 AGENTS.md 是否包含组织级 C/C++ 规范；如项目启用了 Leapmotor 嵌入式软件规范预设，加载 references/embedded-software-dept-c-cpp-guidelines.md。
    - 不根据仓库名称或目录名称臆测语言版本、平台或模块职责。
 
 3. **加载适用规范**
    - C 源码加载 references/c-guidelines.md。
    - C++ 源码加载 references/cpp-guidelines.md。
+   - 如果项目明确启用了组织级规范预设，或 AGENTS.md 包含对应规范，额外加载 references/embedded-software-dept-c-cpp-guidelines.md。
    - 如果项目提供了与当前任务相关的平台或模块规则，按目标路径和适用范围加载；工具规则按需加载。
-   - 项目明确规则优先于通用建议；实际编译参数和工具链能力是兼容性约束。
+   - 组织级规范、项目规则与语言通用规则应组合应用；第三方代码例外和特定领域行业规范按组织规范中的例外原则处理。实际编译参数和工具链能力是兼容性约束。
    - 若用户要求与项目约束或工具链事实冲突，不要静默选择一方；说明冲突并在必要时询问。
 
 4. **理解后再修改**
@@ -71,6 +73,7 @@ description: "Use when implementing, modifying, fixing, or refactoring code in a
 | 功能开发、修复、重构流程 | references/coding-workflow.md |
 | C 代码 | references/c-guidelines.md |
 | C++ 代码 | references/cpp-guidelines.md |
+| Leapmotor 嵌入式软件部规范（启用时） | references/embedded-software-dept-c-cpp-guidelines.md |
 | 项目 Profile 和模块扩展 | references/project-extension.md |
 | clang-format、clang-tidy、构建和测试 | references/tooling.md |
 
