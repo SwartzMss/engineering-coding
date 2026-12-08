@@ -16,7 +16,7 @@
 6. 工具配置：`.clang-format`、`.clang-tidy`、Cppcheck 配置及测试配置。
 7. 目标模块相邻源码、头文件、调用方、测试和近期相似实现。
 
-如果项目启用了 `leapmotor-embedded-software` 预设，或用户明确要求遵循该规范，加载 `references/embedded-software-dept-c-cpp-guidelines.md`。目标属于第三方代码时，遵循该规范的第三方代码例外，优先保持上游风格。
+如果项目启用了 `leapmotor-embedded-software` 预设，或用户明确要求遵循该规范（包括在当前对话中直接提供规范正文），加载 `references/embedded-software-dept-c-cpp-guidelines.md`；用户直接提供的其他规范正文也应作为本次任务约束。目标属于第三方代码时，遵循该规范的第三方代码例外，优先保持上游风格。
 
 不要为了完成一次小改动而遍历整个大型仓库。先定位目标模块，再按调用关系扩展阅读范围。
 
