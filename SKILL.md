@@ -39,10 +39,17 @@ L0 可在内部简要确认；L1/L2 应在实现前明确关键验收条件和�
 
 ### 2. 工程调查（Engineering Discovery）
 
-按需读取 \`references/project-discovery.md\` 和 \`references/engineering-design.md\`。
+按需读取 `references/project-discovery.md` 和 `references/engineering-design.md`。
+
+发现并加载适用的工程规则：
+- 从目标文件所在目录向上检查适用的 `AGENTS.md`。
+- 若存在 `.coding/profile.yaml`，读取并按 `references/project-extension.md` 解释；加载 `additional_standards` 指向的项目通用规则。
+- 对每个目标文件，`platform_rules` 必须同时满足当前构建目标的平台匹配和文件路径匹配，才加载命中规则的 `standards`；`module_rules` 只加载路径命中的规则。
+- 按需读取 Profile 中的 `language_standards`、`tools` 和 `validation`；验证命令执行前检查其安全性与适用范围。
+- 不加载未命中的平台/模块规则。没有 Profile 时直接从工程文件和源码识别，不要求用户创建配置。
 
 优先从当前仓库获取证据：
-- \`AGENTS.md\`、README、需求/架构/模块设计文档和接口协议。
+- `AGENTS.md`、README、需求/架构/模块设计文档和接口协议。
 - 目标源码、头文件、直接调用方、相邻实现和相关测试。
 - CMake/Makefile/Android.bp 等构建目标、编译参数、工具链和平台配置。
 - Git 历史、CI、日志和可复现行为（仅在有助于解释现状或根因时）。
@@ -51,9 +58,9 @@ L0 可在内部简要确认；L1/L2 应在实现前明确关键验收条件和�
 
 ### 3. 设计决策与测试设计（Design & Test Design）
 
-加载 \`references/engineering-design.md\` 和 \`references/implementation-quality.md\`，按 L0/L1/L2 选择分析深度：
+加载 `references/engineering-design.md` 和 `references/implementation-quality.md`，按 L0/L1/L2 选择分析深度：
 
-- **L0 局部修改**：理解目标代码、直接调用方和失败路径；选择最小正确方案。
+- **L0 局部修改**：理解目标代码、直接调用方和失败路径；选择最小正确方案。局部缺陷修复可以改变被修复路径的可观察结果，但不得改变模块接口、API/ABI、协议或跨模块资源模型。
 - **L1 模块级开发**：分析模块职责、调用链、数据流、现有抽象、资源/状态模型；说明关键设计选择。
 - **L2 跨模块/架构变更**：分析依赖方向、接口契约、API/ABI/协议兼容、资源和并发影响；比较真实可行的方案，并形成简明影响与验证计划。
 
@@ -63,7 +70,7 @@ L0 可在内部简要确认；L1/L2 应在实现前明确关键验收条件和�
 
 ### 4. 代码实现（Implementation）
 
-加载适用的 C/C++、组织、项目、平台和模块规范，按设计方案实施。
+按工程调查阶段识别的匹配结果加载适用的 C/C++、组织、项目、平台和模块规范；不要全量加载未命中的平台/模块规则。随后按设计方案实施。
 
 实现要求：
 - 让代码满足需求契约和不变量，而不只是通过正常输入。
@@ -80,7 +87,7 @@ L0 可在内部简要确认；L1/L2 应在实现前明确关键验收条件和�
 
 **这是每次代码修改都必须执行的阶段。**
 
-暂停作者视角，将改动视为一个尚未批准的 Pull Request，重新检查用户需求、完整 diff、相关调用方、测试和项目约束。按 \`references/implementation-quality.md\` 的审查协议检查正确性、边界/失败路径、资源生命周期、并发、兼容性、架构、性能/安全、测试质量和修改范围。
+暂停作者视角，将改动视为一个尚未批准的 Pull Request，重新检查用户需求、完整 diff、相关调用方、测试和项目约束。按 `references/implementation-quality.md` 的审查协议检查正确性、边界/失败路径、资源生命周期、并发、兼容性、架构、性能/安全、测试质量和修改范围。
 
 - 只报告有代码或工程证据支持的问题。
 - 按 P0/P1/P2/P3 说明位置、触发条件、影响和修复方向。
@@ -93,7 +100,7 @@ L0 可在内部简要确认；L1/L2 应在实现前明确关键验收条件和�
 
 ### 6. 验证与最终检查（Validation）
 
-按需读取 \`references/tooling.md\`。
+按需读取 `references/tooling.md`。
 
 - 优先执行与修改直接相关的构建、单元/集成测试和已配置的静态检查。
 - 修复审查问题后，重新执行受影响的验证，不沿用修复前的结果。
@@ -115,15 +122,15 @@ L0 可在内部简要确认；L1/L2 应在实现前明确关键验收条件和�
 
 | 任务涉及 | 加载 |
 |---|---|
-| 工程识别、语言版本、平台、模块 | \`references/project-discovery.md\` |
-| 工程架构理解、设计判断、复杂度分级 | \`references/engineering-design.md\` |
-| 需求分析、实现、测试设计、质量审查和修复闭环 | \`references/implementation-quality.md\` |
-| 功能开发、修复、重构的执行步骤 | \`references/coding-workflow.md\` |
-| C 代码 | \`references/c-guidelines.md\` |
-| C++ 代码 | \`references/cpp-guidelines.md\` |
-| C/C++ 默认基础规范（自研代码默认应用；第三方代码遵循上游风格例外） | \`references/embedded-software-dept-c-cpp-guidelines.md\` |
-| 项目 Profile 和模块扩展 | \`references/project-extension.md\` |
-| clang-format、clang-tidy、构建和测试 | \`references/tooling.md\` |
+| 工程识别、语言版本、平台、模块 | `references/project-discovery.md` |
+| 工程架构理解、设计判断、复杂度分级 | `references/engineering-design.md` |
+| 需求分析、实现、测试设计、质量审查和修复闭环 | `references/implementation-quality.md` |
+| 功能开发、修复、重构的执行步骤 | `references/coding-workflow.md` |
+| C 代码 | `references/c-guidelines.md` |
+| C++ 代码 | `references/cpp-guidelines.md` |
+| C/C++ 默认基础规范（自研代码默认应用；第三方代码遵循上游风格例外） | `references/embedded-software-dept-c-cpp-guidelines.md` |
+| 项目 Profile 和模块扩展 | `references/project-extension.md` |
+| clang-format、clang-tidy、构建和测试 | `references/tooling.md` |
 
 ## 能力边界
 
