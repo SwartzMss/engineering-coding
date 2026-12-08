@@ -84,7 +84,6 @@ engineering-coding/
 工程事实优先来自当前仓库；外部资料只补充通用设计和安全检查视角，不用于推断项目自身架构，也不要求每次编码时联网读取。本项目会提炼并适配成熟规范，不整段复制外部规范文本：
 
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)：接口、资源/内存管理、并发和库设计等工程原则。
-- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 - [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 - [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
 - [SEI CERT Coding Standards](https://cmu-sei.github.io/secure-coding-standards/)：C/C++ 安全性、可靠性和错误处理等风险检查。
