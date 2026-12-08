@@ -1,0 +1,80 @@
+# Engineering Coding
+
+面向 AI 编码 Agent 的工程开发 Skill。第一阶段聚焦 C/C++ 代码编写，重点是先理解现有工程，再按项目、平台和模块约束完成最小必要修改，并进行可验证的自检。
+
+## 设计目标
+
+- **任务输入简单**：用户用自然语言描述开发目标；Skill 从当前工作区识别工程上下文。
+- **规范按需组合**：语言、语言版本、平台、模块、质量要求分别维护，按当前任务加载。
+- **项目优先**：尊重项目的 `AGENTS.md`、本地规范、构建配置和现有代码风格。
+- **工具配置归项目**：`.clang-format`、`.clang-tidy` 和构建/测试命令由项目维护；Skill 负责发现和正确使用。
+- **轻量离线**：核心说明与规则使用 Markdown / YAML；不依赖远程服务，不要求安装专用运行时。
+- **渐进建设**：先完成 Coding；后续再扩展独立 Code Review、Debugging 和自动化质量验证能力。
+
+## 输入约定
+
+必需输入只有：
+
+1. 用户希望完成的编码任务。
+2. 可访问的代码工作区。
+
+目标模块、语言版本、平台、编码规范、工具配置、构建和测试方式优先从仓库中自动识别。用户可以补充目标路径、兼容性要求、修改范围、禁止事项和验收标准。只有关键信息无法从工程中确认且会影响实现正确性时，才向用户追问。
+
+## 仓库结构
+
+```text
+engineering-coding/
+├── SKILL.md
+├── README.md
+├── references/
+│   ├── project-discovery.md
+│   ├── coding-workflow.md
+│   ├── c-guidelines.md
+│   ├── cpp-guidelines.md
+│   ├── project-extension.md
+│   └── tooling.md
+├── templates/
+│   └── coding-profile.yaml
+└── tests/
+    └── scenarios.md
+```
+
+## 项目扩展
+
+项目无需为了使用 Skill 而强制增加配置。Skill 会优先读取已有工程说明和工具配置。
+
+需要显式声明项目、平台或模块差异时，可在项目根目录增加可选的 `.coding/profile.yaml`，并在 `.coding/standards/`、`.coding/modules/` 中维护项目自己的规则。模板见 [templates/coding-profile.yaml](templates/coding-profile.yaml)。
+
+## 当前范围
+
+### 第一阶段：Coding
+
+- C 与 C++ 基础编码规则。
+- 工程上下文和项目规范识别。
+- 功能开发、缺陷修复、局部重构。
+- 变更范围控制和完成前验证。
+
+### 后续阶段
+
+- Code Review：独立审查流程、问题分级和源码证据。
+- Debugging：系统性根因分析与回归验证增强。
+- Automated Verification：格式检查、静态分析、编译、测试和质量门禁。
+
+后续能力不应反向增加第一阶段的必填输入，也不应让基础 Coding 流程依赖未安装的工具。
+
+## 使用
+
+将仓库作为一个 Agent Skill 目录使用，确保 `SKILL.md` 与 `references/`、`templates/` 一起安装。调用时直接描述编码任务即可。
+
+## 规范来源
+
+本项目会提炼并适配成熟规范，不整段复制外部规范文本：
+
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+- [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
+- [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
+- [SEI CERT Coding Standards](https://cmu-sei.github.io/secure-coding-standards/)
+- [Trail of Bits Skills](https://github.com/trailofbits/skills)
+- [Superpowers](https://github.com/obra/superpowers)
+
+外部规范是参考来源，不自动成为所有项目的强制规则。具体采用范围由项目配置、语言版本、平台和实际工具链决定。
