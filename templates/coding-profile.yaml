@@ -1,0 +1,54 @@
+# Optional project-level configuration for engineering-coding.
+# Copy to <repository>/.coding/profile.yaml only when explicit project overrides are useful.
+# All fields are optional. If this file is absent, the Skill discovers context from the project.
+
+schema_version: 1
+
+project:
+  name: "" # Optional human-readable project name.
+
+# Declare standards only when they cannot be reliably inferred from build files.
+language_standards:
+  c: ""       # Examples: c99, c11, c17
+  cpp: ""     # Examples: c++11, c++14, c++17, c++20
+
+# Platform labels are descriptive context, not automatic permission to use every platform API.
+platforms: []
+# Examples: [qnx], [linux], [android], or combinations.
+
+# Module labels used by this project.
+modules: []
+# Examples: [ipc, middleware, storage, driver]
+
+# Project-wide supplementary rules. Paths are relative to repository root.
+additional_standards: []
+# Example:
+# additional_standards:
+#   - .coding/standards/project.md
+#   - .coding/standards/c-cpp.md
+
+# Apply a module rule only when a target file matches one of its paths.
+module_rules: []
+# Example:
+# module_rules:
+#   - name: ipc
+#     paths:
+#       - src/ipc/**
+#       - include/ipc/**
+#     standards:
+#       - .coding/modules/ipc.md
+
+# Tool configuration paths. The tools themselves remain optional and project-owned.
+tools:
+  clang_format:
+    config: "" # Usually .clang-format; leave empty for automatic discovery.
+  clang_tidy:
+    config: "" # Usually .clang-tidy; leave empty for automatic discovery.
+  cppcheck:
+    config: ""
+
+# Optional commands documented by the project. Commands are suggestions for the Agent,
+# not commands to execute blindly. Review them for safety and scope first.
+validation:
+  build_commands: []
+  test_commands: []
