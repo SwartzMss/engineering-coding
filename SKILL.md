@@ -1,6 +1,6 @@
 ---
 name: engineering-coding
-description: Use when implementing, modifying, fixing, or refactoring code in an existing software repository. Initially focuses on C and C++ engineering: discover project, language-version, platform, module, coding-style, and toolchain constraints before editing; follow project-specific rules; make the smallest correct change; and run available validation. Do not use for standalone conceptual questions, documentation-only tasks, or review-only requests that do not involve code changes.
+description: "Use when implementing, modifying, fixing, or refactoring code in an existing software repository. Initially focuses on C and C++ engineering: discover project, language-version, platform, module, coding-style, and toolchain constraints before editing; follow project-specific rules; make the smallest correct change; and run available validation. Do not use for standalone conceptual questions, documentation-only tasks, or review-only requests that do not involve code changes."
 ---
 
 # Engineering Coding
