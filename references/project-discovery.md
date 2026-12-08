@@ -10,13 +10,13 @@
 
 1. 用户本次任务中的明确要求和约束。
 2. 目标路径到仓库根目录之间的 `AGENTS.md`，以及仓库中的开发说明（如 `CONTRIBUTING.md`、开发指南）。
-3. 可选项目配置：`.coding/profile.yaml`、`.coding/standards/`、`.coding/platforms/`、`.coding/modules/`；检查 `standard_presets`、`platform_rules` 和 `module_rules`。
+3. 可选项目配置：`.coding/profile.yaml`、`.coding/standards/`、`.coding/platforms/`、`.coding/modules/`；检查 `platform_rules` 和 `module_rules`。
 4. 目标代码的归属：项目自研代码、vendored/third-party 代码、生成代码或外部导入代码。结合 LICENSE、上游说明、目录、Git 子模块/子树信息和文件头判断，不要只凭目录名称猜测。
 5. 构建和编译信息：CMakeLists.txt、CMakePresets.json、compile_commands.json、Makefile、Meson、Bazel、Android.bp、Android.mk、QNX 构建文件、工具链文件和 CI 配置。
 6. 工具配置：`.clang-format`、`.clang-tidy`、Cppcheck 配置及测试配置。
 7. 目标模块相邻源码、头文件、调用方、测试和近期相似实现。
 
-如果项目启用了 `leapmotor-embedded-software` 预设，或用户明确要求遵循该规范（包括在当前对话中直接提供规范正文），加载 `references/embedded-software-dept-c-cpp-guidelines.md`；用户直接提供的其他规范正文也应作为本次任务约束。目标属于第三方代码时，遵循该规范的第三方代码例外，优先保持上游风格。
+处理 C/C++ 代码时，始终加载 `references/embedded-software-dept-c-cpp-guidelines.md`，作为默认基础规范，不检查 Profile 或 AGENTS.md 中是否存在启用声明。用户直接提供的其他规范正文作为本次任务的补充约束。目标属于第三方代码时，遵循基础规范中的例外原则，优先保持上游风格。
 
 不要为了完成一次小改动而遍历整个大型仓库。先定位目标模块，再按调用关系扩展阅读范围。
 
