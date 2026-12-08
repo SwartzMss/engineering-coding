@@ -33,7 +33,7 @@ description: "Use when implementing, modifying, fixing, or refactoring code in a
 3. **加载适用规范**
    - C 源码加载 references/c-guidelines.md。
    - C++ 源码加载 references/cpp-guidelines.md。
-   - 只加载与当前任务相关的平台、模块和工具规则。
+   - 如果项目提供了与当前任务相关的平台或模块规则，按目标路径和适用范围加载；工具规则按需加载。
    - 项目明确规则优先于通用建议；实际编译参数和工具链能力是兼容性约束。
    - 若用户要求与项目约束或工具链事实冲突，不要静默选择一方；说明冲突并在必要时询问。
 
