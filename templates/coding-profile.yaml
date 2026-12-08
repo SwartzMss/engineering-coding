@@ -7,6 +7,11 @@ schema_version: 1
 project:
   name: "" # Optional human-readable project name.
 
+# Optional organization-wide coding standard presets.
+# Leave empty for generic projects. Supported preset:
+#   - leapmotor-embedded-software
+standard_presets: []
+
 # Declare standards only when they cannot be reliably inferred from build files.
 language_standards:
   c: ""       # Examples: c99, c11, c17
