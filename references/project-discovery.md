@@ -9,14 +9,14 @@
 建议按以下顺序收集信息：
 
 1. 用户本次任务中的明确要求和约束。
-2. 目标路径到仓库根目录之间的 AGENTS.md，以及仓库中的开发说明（如 CONTRIBUTING.md、开发指南）。
-3. 可选项目配置：.coding/profile.yaml、.coding/standards/、.coding/modules/；检查 `standard_presets` 是否启用组织级规范。
+2. 目标路径到仓库根目录之间的 `AGENTS.md`，以及仓库中的开发说明（如 `CONTRIBUTING.md`、开发指南）。
+3. 可选项目配置：`.coding/profile.yaml`、`.coding/standards/`、`.coding/platforms/`、`.coding/modules/`；检查 `standard_presets`、`platform_rules` 和 `module_rules`。
 4. 目标代码的归属：项目自研代码、vendored/third-party 代码、生成代码或外部导入代码。结合 LICENSE、上游说明、目录、Git 子模块/子树信息和文件头判断，不要只凭目录名称猜测。
 5. 构建和编译信息：CMakeLists.txt、CMakePresets.json、compile_commands.json、Makefile、Meson、Bazel、Android.bp、Android.mk、QNX 构建文件、工具链文件和 CI 配置。
-6. 工具配置：.clang-format、.clang-tidy、Cppcheck 配置及测试配置。
+6. 工具配置：`.clang-format`、`.clang-tidy`、Cppcheck 配置及测试配置。
 7. 目标模块相邻源码、头文件、调用方、测试和近期相似实现。
 
-如果项目启用了 `leapmotor-embedded-software` 预设，加载 references/embedded-software-dept-c-cpp-guidelines.md。目标属于第三方代码时，遵循该规范的第三方代码例外，优先保持上游风格。
+如果项目启用了 `leapmotor-embedded-software` 预设，或用户明确要求遵循该规范，加载 `references/embedded-software-dept-c-cpp-guidelines.md`。目标属于第三方代码时，遵循该规范的第三方代码例外，优先保持上游风格。
 
 不要为了完成一次小改动而遍历整个大型仓库。先定位目标模块，再按调用关系扩展阅读范围。
 
@@ -24,23 +24,29 @@
 
 优先使用构建系统和真实编译参数：
 
-- C：-std=c...、C_STANDARD、编译器默认标准及项目文档。
-- C++：-std=c++...、CXX_STANDARD、编译器默认标准及项目文档。
+- C：`-std=c...`、`C_STANDARD`、编译器默认标准及项目文档。
+- C++：`-std=c++...`、`CXX_STANDARD`、编译器默认标准及项目文档。
 - 识别混合 C/C++ 工程时，分别记录两种语言的标准，不能用一个标准覆盖全部源码。
 
 仅从扩展名或源码语法推断标准时，标记为推断，不要当作确定事实。不要因为通用规范推荐较新的标准，就引入项目工具链不支持的特性。
 
 ## 3. 识别平台和工具链
 
-检查实际构建配置、编译器、sysroot、SDK、工具链文件和平台宏。
+检查当前目标文件所属的构建目标及其实际配置，包括编译器 target、sysroot、SDK、工具链文件、平台宏和构建参数。
 
-常见线索包括：
+常见证据包括：
 
-- QNX：QNX 工具链、qcc/q++、QNX SDK、目标系统配置。
-- Android：NDK、Clang、ABI 配置、Android.bp / Android.mk、JNI 或平台 API。
-- Linux：目标架构、内核/用户态边界、交叉编译器、内核构建配置。
+- 交叉编译器及其 target triple。
+- QNX、Android NDK 或其他平台 SDK/sysroot。
+- CMake toolchain file、Bazel platform、Android.bp / Android.mk、QNX 构建配置。
+- CI 中针对目标平台的构建任务。
+- 项目文档和用户对当前目标平台的明确说明。
 
-这些只是线索。不能仅因出现某个宏或目录名，就认定整个项目的目标平台。
+平台识别应绑定到当前文件所属的构建目标，而不是简单地给整个仓库贴一个平台标签。一个仓库可以同时包含多个目标平台。
+
+加载 `platform_rules` 时，必须同时确认当前目标平台命中规则的 `platforms`，且目标文件路径命中规则的 `paths`。若平台证据不足，不要仅凭 Profile 中的 `platforms` 列表加载平台专属规则；记录为未知，必要时再澄清。
+
+平台标识由项目配置定义，不要求 Skill 维护固定枚举。
 
 ## 4. 识别模块
 
@@ -51,7 +57,9 @@
 - 模块 README、设计说明和项目规则。
 - 依赖方向、资源边界、线程模型和测试组织。
 
-不要仅凭目录名认定模块类型。一个文件可能同时处于平台层和业务模块中；遇到多个规则域时，应组合适用规则并指出冲突。
+模块类型和名称由项目自行定义，Skill 不预设模块枚举。若项目配置了 `module_rules`，只按明确配置的路径模式选择规则；没有匹配规则时，仍可理解模块职责，但不应虚构模块规范。
+
+一个文件可能同时处于平台层和业务模块中；遇到多个规则域时，应组合适用规则并指出冲突。
 
 ## 5. 识别现有风格
 
