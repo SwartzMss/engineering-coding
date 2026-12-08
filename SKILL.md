@@ -1,6 +1,6 @@
 ---
 name: engineering-coding
-description: "Use when implementing, modifying, fixing, or refactoring code in an existing software repository. Initially focuses on C and C++ engineering: discover project, language-version, platform, module, coding-style, and toolchain constraints before editing; follow project-specific rules; make the smallest correct change; and run available validation. Do not use for standalone conceptual questions, documentation-only tasks, or review-only requests that do not involve code changes."
+description: "当需要在现有软件仓库中编写、修改、修复或重构代码时使用。当前主要面向 C/C++ 工程：编码前识别项目、语言版本、平台、模块、代码风格和工具链约束；遵循项目规范，以最小必要改动完成任务，并执行可用的构建、测试或质量检查。不用于独立的概念咨询、纯文档任务，或不涉及代码修改的纯代码审查。"
 ---
 
 # Engineering Coding
