@@ -31,6 +31,7 @@ engineering-coding/
 │   ├── coding-workflow.md
 │   ├── c-guidelines.md
 │   ├── cpp-guidelines.md
+│   ├── embedded-software-dept-c-cpp-guidelines.md
 │   ├── project-extension.md
 │   └── tooling.md
 ├── templates/
@@ -45,11 +46,14 @@ engineering-coding/
 
 需要显式声明项目、平台或模块差异时，可在项目根目录增加可选的 `.coding/profile.yaml`，并在 `.coding/standards/`、`.coding/modules/` 中维护项目自己的规则。模板见 [templates/coding-profile.yaml](templates/coding-profile.yaml)。
 
+仓库同时提供可选的 **Leapmotor 嵌入式软件部 C/C++ 规范预设**，覆盖命名、排版、注释、头文件、函数、宏、变量、表达式和现代 C++ 约束。只有项目 `AGENTS.md` 引用该规范、Profile 显式启用，或用户明确要求时才应用；不会强制套用到所有外部仓库。详见 [embedded-software-dept-c-cpp-guidelines.md](references/embedded-software-dept-c-cpp-guidelines.md)。
+
 ## 当前范围
 
 ### 第一阶段：Coding
 
 - C 与 C++ 基础编码规则。
+- 可选的 Leapmotor 嵌入式软件部编码规范预设。
 - 工程上下文和项目规范识别。
 - 功能开发、缺陷修复、局部重构。
 - 变更范围控制和完成前验证。
