@@ -27,14 +27,14 @@ description: "当需要在现有软件仓库中编写、修改、修复或重构
 2. **识别工程上下文**
    - 按需读取 references/project-discovery.md。
    - 优先检查 AGENTS.md、项目说明、构建配置、编译参数、工具配置和相邻源码。
-   - 如果存在 .coding/profile.yaml，按 references/project-extension.md 加载项目和模块扩展规则。
+   - 如果存在 .coding/profile.yaml，按 references/project-extension.md 加载项目、平台和模块扩展规则。
    - 检查 AGENTS.md 是否包含组织级 C/C++ 规范；如项目启用了 Leapmotor 嵌入式软件规范预设，加载 references/embedded-software-dept-c-cpp-guidelines.md。
    - 不根据仓库名称或目录名称臆测语言版本、平台或模块职责。
 
 3. **加载适用规范**
    - C 源码加载 references/c-guidelines.md。
    - C++ 源码加载 references/cpp-guidelines.md。
-   - 如果项目 Profile 启用、适用范围内的 AGENTS.md 包含/引用，或用户本次明确要求遵循嵌入式软件部规范，额外加载 references/embedded-software-dept-c-cpp-guidelines.md。
+   - 如果项目 Profile 启用、适用范围内的 AGENTS.md 包含/引用，或用户本次明确要求遵循嵌入式软件部规范（包括在当前对话中直接提供该规范正文），额外加载 references/embedded-software-dept-c-cpp-guidelines.md；若用户提供的是其他规范正文，则将其作为本次任务的适用约束。
    - 平台规则只有在当前构建目标的平台已由工具链/构建配置等证据确认、且目标文件路径命中规则时才加载；模块规则按项目自定义的路径映射加载。
    - 模块名称由项目自行定义，Skill 不预设模块枚举；没有匹配的模块规则时，仍分析模块职责，但不虚构专项规范。
    - 工具规则按需加载。
