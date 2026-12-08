@@ -6,6 +6,7 @@
 
 - **任务输入简单**：用户用自然语言描述开发目标；Skill 从当前工作区识别工程上下文。
 - **基础规范默认生效**：C/C++ 自研代码默认遵循嵌入式软件部基础规范；语言版本、项目、平台和模块约束按当前任务补充。
+- **工程设计先行**：先从源码、文档、构建配置和测试中建立证据，再判断模块职责、依赖、生命周期和兼容性；按任务影响范围决定分析深度。
 - **项目优先**：尊重项目的 `AGENTS.md`、本地规范、构建配置和现有代码风格。
 - **工具配置归项目**：`.clang-format`、`.clang-tidy` 和构建/测试命令由项目维护；Skill 负责发现和正确使用。
 - **轻量离线**：核心说明与规则使用 Markdown / YAML；不依赖远程服务，不要求安装专用运行时。
@@ -28,6 +29,7 @@ engineering-coding/
 ├── README.md
 ├── references/
 │   ├── project-discovery.md
+│   ├── engineering-design.md
 │   ├── coding-workflow.md
 │   ├── c-guidelines.md
 │   ├── cpp-guidelines.md
@@ -60,7 +62,8 @@ engineering-coding/
 
 - C 与 C++ 基础编码规则。
 - 默认的 Leapmotor 嵌入式软件部 C/C++ 基础编码规范。
-- 工程上下文和项目规范识别。
+- 工程上下文识别与基于源码证据的架构理解。
+- 按 L0/L1/L2 复杂度执行设计判断，覆盖模块职责、依赖边界、接口契约、资源生命周期、并发和兼容性。
 - 功能开发、缺陷修复、局部重构。
 - 变更范围控制和完成前验证。
 
@@ -78,12 +81,13 @@ engineering-coding/
 
 ## 规范来源
 
-本项目会提炼并适配成熟规范，不整段复制外部规范文本：
+工程事实优先来自当前仓库；外部资料只补充通用设计和安全检查视角，不用于推断项目自身架构，也不要求每次编码时联网读取。本项目会提炼并适配成熟规范，不整段复制外部规范文本：
 
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)：接口、资源/内存管理、并发和库设计等工程原则。
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 - [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 - [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
-- [SEI CERT Coding Standards](https://cmu-sei.github.io/secure-coding-standards/)
+- [SEI CERT Coding Standards](https://cmu-sei.github.io/secure-coding-standards/)：C/C++ 安全性、可靠性和错误处理等风险检查。
 - [Trail of Bits Skills](https://github.com/trailofbits/skills)
 - [Superpowers](https://github.com/obra/superpowers)
 
