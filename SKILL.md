@@ -28,13 +28,13 @@ description: "当需要在现有软件仓库中编写、修改、修复或重构
    - 按需读取 references/project-discovery.md。
    - 优先检查 AGENTS.md、项目说明、构建配置、编译参数、工具配置和相邻源码。
    - 如果存在 .coding/profile.yaml，按 references/project-extension.md 加载项目、平台和模块扩展规则。
-   - 检查 AGENTS.md 是否包含组织级 C/C++ 规范；如项目启用了 Leapmotor 嵌入式软件规范预设，加载 references/embedded-software-dept-c-cpp-guidelines.md。
+   - 读取 AGENTS.md 以识别项目自身的开发约束；它不是组织基础规范的启用开关。处理 C/C++ 自研代码时，默认应用 references/embedded-software-dept-c-cpp-guidelines.md。
    - 不根据仓库名称或目录名称臆测语言版本、平台或模块职责。
 
 3. **加载适用规范**
-   - C 源码加载 references/c-guidelines.md。
-   - C++ 源码加载 references/cpp-guidelines.md。
-   - 如果项目 Profile 启用、适用范围内的 AGENTS.md 包含/引用，或用户本次明确要求遵循嵌入式软件部规范（包括在当前对话中直接提供该规范正文），额外加载 references/embedded-software-dept-c-cpp-guidelines.md；若用户提供的是其他规范正文，则将其作为本次任务的适用约束。
+   - C 源码加载 references/c-guidelines.md；C++ 源码加载 references/cpp-guidelines.md。
+   - 所有 C/C++ 自研代码任务默认加载 references/embedded-software-dept-c-cpp-guidelines.md，作为基础组织规范；不需要用户声明，也不依赖 AGENTS.md 或 Profile 配置。
+   - 修改 OSS / 第三方代码时仍参考该规范中的例外原则，实际修改保持上游既有风格。用户额外提供的其他规范作为本次任务的补充约束。
    - 平台规则只有在当前构建目标的平台已由工具链/构建配置等证据确认，或由用户明确指定，且目标文件路径命中规则时才加载；模块规则按项目自定义的路径映射加载。
    - 模块名称由项目自行定义，Skill 不预设模块枚举；没有匹配的模块规则时，仍分析模块职责，但不虚构专项规范。
    - 工具规则按需加载。
@@ -75,7 +75,7 @@ description: "当需要在现有软件仓库中编写、修改、修复或重构
 | 功能开发、修复、重构流程 | references/coding-workflow.md |
 | C 代码 | references/c-guidelines.md |
 | C++ 代码 | references/cpp-guidelines.md |
-| Leapmotor 嵌入式软件部规范（启用时） | references/embedded-software-dept-c-cpp-guidelines.md |
+| C/C++ 默认基础规范（自研代码默认应用；第三方代码遵循上游风格例外） | references/embedded-software-dept-c-cpp-guidelines.md |
 | 项目 Profile 和模块扩展 | references/project-extension.md |
 | clang-format、clang-tidy、构建和测试 | references/tooling.md |
 
