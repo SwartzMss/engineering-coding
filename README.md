@@ -5,7 +5,7 @@
 ## 设计目标
 
 - **任务输入简单**：用户用自然语言描述开发目标；Skill 从当前工作区识别工程上下文。
-- **规范按需组合**：语言、语言版本、平台、模块、质量要求分别维护，按当前任务加载。
+- **基础规范默认生效**：C/C++ 自研代码默认遵循嵌入式软件部基础规范；语言版本、项目、平台和模块约束按当前任务补充。
 - **项目优先**：尊重项目的 `AGENTS.md`、本地规范、构建配置和现有代码风格。
 - **工具配置归项目**：`.clang-format`、`.clang-tidy` 和构建/测试命令由项目维护；Skill 负责发现和正确使用。
 - **轻量离线**：核心说明与规则使用 Markdown / YAML；不依赖远程服务，不要求安装专用运行时。
@@ -52,14 +52,14 @@ engineering-coding/
 
 **模块名称和类型完全由项目自己定义。** Skill 不内置 IPC、Driver、Middleware 等模块清单，也不要求项目填写统一模块列表。没有模块规则时仍可分析代码职责，但不会虚构模块规范。详见 [项目扩展说明](references/project-extension.md) 和 [Profile 模板](templates/coding-profile.yaml)。
 
-仓库同时提供可选的 **Leapmotor 嵌入式软件部 C/C++ 规范预设**。只有项目 `AGENTS.md` 引用该规范、Profile 显式启用，或用户明确要求时才应用；不会强制套用到所有外部仓库。详见 [规范正文](references/embedded-software-dept-c-cpp-guidelines.md)。
+**Leapmotor 嵌入式软件部 C/C++ 规范是本 Skill 的默认基础规范**，对自研 C/C++ 代码自动生效，不需要用户声明或项目配置。修改 OSS / 第三方代码时保持上游既有风格，不做无关格式改造。详见 [规范正文](references/embedded-software-dept-c-cpp-guidelines.md)。
 
 ## 当前范围
 
 ### 第一阶段：Coding
 
 - C 与 C++ 基础编码规则。
-- 可选的 Leapmotor 嵌入式软件部编码规范预设。
+- 默认的 Leapmotor 嵌入式软件部 C/C++ 基础编码规范。
 - 工程上下文和项目规范识别。
 - 功能开发、缺陷修复、局部重构。
 - 变更范围控制和完成前验证。
