@@ -17,13 +17,23 @@ language_standards:
   c: ""       # Examples: c99, c11, c17
   cpp: ""     # Examples: c++11, c++14, c++17, c++20
 
-# Platform labels are descriptive context, not automatic permission to use every platform API.
+# Optional project target-platform labels; this is not a closed platform enum.
+# Actual platform-specific rules are selected by platform_rules below.
 platforms: []
-# Examples: [qnx], [linux], [android], or combinations.
 
-# Module labels used by this project.
-modules: []
-# Examples: [ipc, middleware, storage, driver]
+# Optional platform rules. A rule is loaded only when BOTH the current target platform
+# matches one of "platforms" AND the target file matches one of "paths".
+# Platform names and paths are project-defined; paths are relative to repository root.
+platform_rules: []
+# Example:
+# platform_rules:
+#   - name: platform-a
+#     platforms:
+#       - platform-a
+#     paths:
+#       - src/platform-a/**
+#     standards:
+#       - .coding/platforms/platform-a.md
 
 # Project-wide supplementary rules. Paths are relative to repository root.
 additional_standards: []
@@ -32,16 +42,18 @@ additional_standards: []
 #   - .coding/standards/project.md
 #   - .coding/standards/c-cpp.md
 
-# Apply a module rule only when a target file matches one of its paths.
+# Optional module-specific rules. Module names are entirely project-defined;
+# there is no built-in module list. A rule is loaded only when a target file
+# matches one of its paths.
 module_rules: []
 # Example:
 # module_rules:
-#   - name: ipc
+#   - name: module-a
 #     paths:
-#       - src/ipc/**
-#       - include/ipc/**
+#       - src/module-a/**
+#       - include/module-a/**
 #     standards:
-#       - .coding/modules/ipc.md
+#       - .coding/modules/module-a.md
 
 # Tool configuration paths. The tools themselves remain optional and project-owned.
 tools:
