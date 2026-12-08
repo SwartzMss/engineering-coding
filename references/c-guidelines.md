@@ -45,7 +45,7 @@
 
 ## 6. 头文件与模块边界
 
-- 使用项目统一的 include guard 或 pragma once 约定；若启用嵌入式软件部规范预设，则必须使用 `#define` include guard，禁止 `#pragma once`，具体命名规则见 references/embedded-software-dept-c-cpp-guidelines.md。
+- 自研代码遵循默认基础规范，使用 `#define` include guard，禁止 `#pragma once`；具体命名规则见 references/embedded-software-dept-c-cpp-guidelines.md。第三方代码保持上游约定。
 - 头文件只包含声明所必需的依赖。
 - 私有函数和私有全局对象使用适当的内部链接属性。
 - 宏只用于确有必要的编译期或语言能力场景；宏参数和副作用必须明确。
